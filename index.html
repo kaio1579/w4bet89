@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>W4bet89 - Jogo do Tigrinho</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        color: white;
+        text-align: center;
+        background: url('https://i.imgur.com/h0X3v0J.jpg') no-repeat center center fixed;
+        background-size: cover;
+    }
+    header {
+        background: rgba(0,0,0,0.8);
+        padding: 20px;
+        font-size: 28px;
+        font-weight: bold;
+        color: gold;
+        box-shadow: 0 0 15px gold;
+    }
+    .game {
+        margin-top: 40px;
+        background: rgba(0,0,0,0.7);
+        display: inline-block;
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0 0 20px gold;
+    }
+    button {
+        background: linear-gradient(to bottom, gold, orange);
+        color: black;
+        border: none;
+        padding: 15px 30px;
+        font-size: 20px;
+        font-weight: bold;
+        cursor: pointer;
+        border-radius: 10px;
+        margin-top: 20px;
+        box-shadow: 0 0 10px gold;
+        transition: 0.3s;
+    }
+    button:hover {
+        transform: scale(1.1);
+        box-shadow: 0 0 20px orange;
+    }
+    .slot {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 20px;
+    }
+    .slot img {
+        width: 80px;
+        height: 80px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px #fff;
+    }
+    .pix {
+        margin-top: 30px;
+        font-size: 18px;
+        background: rgba(0,0,0,0.8);
+        padding: 10px;
+        border-radius: 8px;
+        display: inline-block;
+        box-shadow: 0 0 10px gold;
+    }
+</style>
+</head>
+<body>
+    <header>🎰 W4bet89 - Jogo do Tigrinho (Demonstração)</header>
+
+    <div class="game">
+        <h2>Moedas Virtuais: <span id="coins">100</span> 🪙</h2>
+        
+        <div class="slot">
+            <img id="slot1" src="https://i.imgur.com/Q7fYwKj.png">
+            <img id="slot2" src="https://i.imgur.com/Q7fYwKj.png">
+            <img id="slot3" src="https://i.imgur.com/Q7fYwKj.png">
+        </div>
+
+        <button onclick="playGame()">🎰 Girar</button>
+        <p id="result"></p>
+    </div>
+
+    <div class="pix">
+        💳 Pix para depósitos fictícios: <b>kaiodocapa89@gmail.com</b>
+    </div>
+
+    <footer style="margin-top: 50px; font-size: 14px; color: gray;">
+        Este é um jogo fictício apenas para demonstração.<br>
+        Não há apostas com dinheiro real.
+    </footer>
+
+<script>
+    let coins = 100;
+    const icons = [
+        "https://i.imgur.com/Q7fYwKj.png", // Tigrinho
+        "https://i.imgur.com/8yZ4GQw.png", // Moeda
+        "https://i.imgur.com/K9tYXYq.png"  // Estrela
+    ];
+
+    function playGame() {
+        if (coins <= 0) {
+            document.getElementById('result').innerText = "Você ficou sem moedas!";
+            return;
+        }
+        coins -= 10;
+
+        let s1 = Math.floor(Math.random() * icons.length);
+        let s2 = Math.floor(Math.random() * icons.length);
+        let s3 = Math.floor(Math.random() * icons.length);
+
+        document.getElementById("slot1").src = icons[s1];
+        document.getElementById("slot2").src = icons[s2];
+        document.getElementById("slot3").src = icons[s3];
+
+        if (s1 === s2 && s2 === s3) {
+            coins += 100;
+            document.getElementById('result').innerText = "🎉 JACKPOT! Você ganhou 100 moedas!";
+        } else if (s1 === s2 || s2 === s3 || s1 === s3) {
+            coins += 30;
+            document.getElementById('result').innerText = "😄 Você ganhou 30 moedas!";
+        } else {
+            document.getElementById('result').innerText = "😢 Não foi dessa vez...";
+        }
+        document.getElementById('coins').innerText = coins;
+    }
+</script>
+</body>
+  </html>
+  
